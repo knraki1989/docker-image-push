@@ -19,7 +19,7 @@ pipeline {
         sh '''
             docker version
             docker ps
-            docker build -t knraki1989/my-docker-image:7 .
+            docker build -t knraki1989/my-docker-image .
         '''
     }
 }
@@ -39,7 +39,7 @@ stage('Docker Login & Push') {
                     -u "$DOCKER_USER" \
                     --password-stdin
 
-                docker push knraki1989/my-docker-image:7
+                docker push knraki1989/my-docker-image
             '''
         }
     }
