@@ -19,7 +19,7 @@ pipeline {
         sh '''
             docker version
             docker ps
-            docker build -t knraki1989/my-docker-image:latest .
+            docker build -t knraki1989/my-docker-image:6 .
         '''
     }
 }
