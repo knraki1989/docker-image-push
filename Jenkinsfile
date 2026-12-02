@@ -13,10 +13,16 @@ pipeline {
         }
 
         stage('Docker Build') {
-            steps {
-                sh 'docker build -t $IMAGE_NAME:$BUILD_NUMBER .'
-            }
-        }
+    steps {
+        echo 'Checking Docker connectivity'
+
+        sh '''
+            docker version
+            docker ps
+            docker build -t knraki1989/my-docker-image:3 .
+        '''
+    }
+}
 
         stage('Docker Login & Push') {
             steps {
