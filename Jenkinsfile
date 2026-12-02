@@ -39,7 +39,7 @@ stage('Docker Login & Push') {
                     -u "$DOCKER_USER" \
                     --password-stdin
 
-                docker push knraki1989/my-docker-image
+                docker push knraki/my-docker-image
             '''
         }
     }
